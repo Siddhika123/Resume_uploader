@@ -2,8 +2,10 @@
 import { NextResponse } from 'next/server';
 import { authenticate, isAdmin } from '../../../../lib/auth';
 import { getPresignedDownloadUrl } from '../../../../lib/s3';
+import db from '../../../../lib/db';
 
-const db = require('../../../../lib/db');
+export const dynamic = 'force-dynamic';
+export const runtime = 'nodejs';
 
 export async function GET(request, { params }) {
   const userData = authenticate(request);
@@ -54,9 +56,8 @@ export async function GET(request, { params }) {
       );
     }
 
-    // Extract the S3 key from the URL
-    const url = new URL(resume.file_url);
-    const key = url.pathname.substring(1); // Remove leading /
+    // The file_url is the S3 key (not a full URL)
+    const key = resume.file_url;
 
     // Generate a signed URL
     const filename = `${resume.first_name}_${resume.last_name}_resume.pdf`;

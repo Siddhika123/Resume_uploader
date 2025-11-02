@@ -1,8 +1,7 @@
 // POST /api/uploadResumeDetails - Save resume details to database (after S3 upload)
 import { NextResponse } from 'next/server';
 import { authenticate } from '../../../lib/auth';
-
-const db = require('../../../lib/db');
+import db from '../../../lib/db';
 
 function splitName(full) {
   if (!full || typeof full !== 'string') return null;
@@ -14,6 +13,10 @@ function splitName(full) {
   if (!first || !last) return null;
   return { first, last };
 }
+
+
+export const dynamic = 'force-dynamic';
+export const runtime = 'nodejs';
 
 export async function POST(request) {
   const userData = authenticate(request);

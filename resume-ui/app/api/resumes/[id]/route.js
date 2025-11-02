@@ -2,8 +2,10 @@
 import { NextResponse } from 'next/server';
 import { authenticate, isAdmin } from '../../../../lib/auth';
 import { deleteFromS3 } from '../../../../lib/s3';
+import db from '../../../../lib/db';
 
-const db = require('../../../../lib/db');
+export const dynamic = 'force-dynamic';
+export const runtime = 'nodejs';
 
 export async function DELETE(request, { params }) {
   const userData = authenticate(request);
@@ -53,9 +55,8 @@ export async function DELETE(request, { params }) {
     // Delete from S3
     if (resume.file_url) {
       try {
-        const url = new URL(resume.file_url);
-        const key = url.pathname.substring(1);
-        await deleteFromS3(key);
+        // file_url is the S3 key, not a full URL
+        await deleteFromS3(resume.file_url);
       } catch (s3Error) {
         console.error('Error deleting file from S3:', s3Error);
         // Continue even if S3 deletion fails

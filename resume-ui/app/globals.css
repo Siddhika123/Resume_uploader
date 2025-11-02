@@ -1,0 +1,274 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Ensure input placeholders are visible in dark mode */
+input::placeholder,
+textarea::placeholder {
+  color: #9ca3af;
+}
+
+@media (prefers-color-scheme: dark) {
+  input::placeholder,
+  textarea::placeholder {
+    color: #6b7280;
+  }
+}
+
+/* Ensure all form text is visible */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+textarea {
+  color: #111827;
+}
+
+@media (prefers-color-scheme: dark) {
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  textarea {
+    color: #f9fafb;
+  }
+}
+
+/* Custom styles */
+.page-container {
+  min-height: 100vh;
+  padding: 2rem;
+  background-color: #ffffff;
+  color: #171717;
+}
+
+@media (prefers-color-scheme: dark) {
+  .page-container {
+    background-color: #0a0a0a;
+    color: #ededed;
+  }
+}
+
+.hero-section {
+  padding: 4rem 0;
+  text-align: center;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.hero-title {
+  font-size: 3rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  color: #111827;
+}
+
+@media (prefers-color-scheme: dark) {
+  .hero-title {
+    color: #f9fafb;
+  }
+}
+
+.hero-subtitle {
+  font-size: 1.25rem;
+  color: #666;
+  margin-bottom: 2rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  .hero-subtitle {
+    color: #9ca3af;
+  }
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.features-section {
+  padding: 4rem 0;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.feature-card {
+  padding: 2rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  transition: box-shadow 0.3s;
+  background-color: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  .feature-card {
+    background-color: #1f2937;
+    border-color: #374151;
+  }
+}
+
+.feature-card:hover {
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.feature-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.feature-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #111827;
+}
+
+@media (prefers-color-scheme: dark) {
+  .feature-title {
+    color: #f9fafb;
+  }
+}
+
+.feature-description {
+  color: #666;
+}
+
+@media (prefers-color-scheme: dark) {
+  .feature-description {
+    color: #9ca3af;
+  }
+}
+
+/* Auth pages */
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 3rem 1rem;
+  background-color: #f9fafb;
+}
+
+@media (prefers-color-scheme: dark) {
+  .auth-container {
+    background-color: #111827;
+  }
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.auth-title {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #111827;
+  margin-bottom: 0.5rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  .auth-title {
+    color: #f9fafb;
+  }
+}
+
+.auth-subtitle {
+  color: #6b7280;
+  font-size: 0.875rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  .auth-subtitle {
+    color: #9ca3af;
+  }
+}
+
+.link-primary {
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.link-primary:hover {
+  color: #1d4ed8;
+  text-decoration: underline;
+}
+
+.auth-form-container {
+  max-width: 28rem;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.auth-form-card {
+  padding: 2rem;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-error-message {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 0.375rem;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.error-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.error-icon {
+  flex-shrink: 0;
+  color: #dc2626;
+}
+
+.icon-error {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.error-message {
+  color: #991b1b;
+  font-size: 0.875rem;
+}

@@ -1,6 +1,6 @@
 // Authentication helpers for Next.js API routes
-const jwt = require('jsonwebtoken');
-const cookie = require('cookie');
+import jwt from 'jsonwebtoken';
+import * as cookie from 'cookie';
 
 const JWT_SECRET = process.env.JWT_SECRET || 'super-secret-jwt-token-key';
 

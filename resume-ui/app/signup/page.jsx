@@ -40,7 +40,12 @@ export default function SignupPage() {
     
     try {
       console.log('Starting signup attempt with:', { name, email });
-      await signup(name, email, password);
+      // Split name into firstName and lastName
+      const nameParts = name.trim().split(' ');
+      const firstName = nameParts[0];
+      const lastName = nameParts.slice(1).join(' ');
+      
+      await signup({ email, password, firstName, lastName });
       console.log('Signup successful, redirecting to home');
       // Navigate to home after successful signup
       router.push('/');

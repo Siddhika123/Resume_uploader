@@ -15,7 +15,9 @@ export const AuthProvider = ({ children }) => {
   const checkAuth = async () => {
     try {
       const response = await axios.get('/api/auth/me');
-      setUser(response.data.user);
+      const userData = response.data;
+      // Add isAdmin flag for easier checking
+      setUser({ ...userData, isAdmin: userData.role === 'admin' });
     } catch (error) {
       setUser(null);
     } finally {
@@ -25,12 +27,14 @@ export const AuthProvider = ({ children }) => {
 
   const login = async (email, password) => {
     const response = await axios.post('/api/auth/login', { email, password });
-    setUser(response.data.user);
+    const userData = response.data.user;
+    setUser({ ...userData, isAdmin: userData.role === 'admin' });
   };
 
   const signup = async (userData) => {
     const response = await axios.post('/api/auth/signup', userData);
-    setUser(response.data.user);
+    const responseUser = response.data.user;
+    setUser({ ...responseUser, isAdmin: responseUser.role === 'admin' });
   };
 
   const logout = async () => {

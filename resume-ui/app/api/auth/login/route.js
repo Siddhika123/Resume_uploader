@@ -1,13 +1,25 @@
 // POST /api/auth/login - User authentication
 import { NextResponse } from 'next/server';
-import bcrypt from 'bcrypt';
-import { generateToken, createAuthCookie } from '../../../../lib/auth';
 
-const db = require('../../../../lib/db');
+export const dynamic = 'force-dynamic';
+export const runtime = 'nodejs';
+
+export async function OPTIONS(request) {
+  return new NextResponse(null, {
+    status: 200,
+    headers: {
+      'Access-Control-Allow-Origin': '*',
+      'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+    },
+  });
+}
 
 export async function POST(request) {
+  console.log('POST /api/auth/login called');
   try {
     const { email, password } = await request.json();
+    console.log('Login attempt for email:', email);
     
     // Validate input
     if (!email || !password) {
@@ -17,11 +29,23 @@ export async function POST(request) {
       );
     }
     
-    // Find user
-    const result = await db.query(
-      'SELECT id, email, password, first_name, last_name, role FROM users WHERE email = $1',
-      [email]
-    );
+    // Dynamic imports to avoid top-level import issues
+    console.log('Loading bcryptjs...');
+    const bcrypt = (await import('bcryptjs')).default;
+    console.log('bcryptjs loaded successfully');
+    
+    console.log('Loading auth helpers...');
+    const { generateToken, createAuthCookie } = await import('../../../../lib/auth');
+    console.log('auth helpers loaded successfully');
+    
+    console.log('Loading database module...');
+    const { default: db } = await import('../../../../lib/db');
+    console.log('database module loaded successfully');
+    
+    // Query database for user
+    console.log('Querying database...');
+    const result = await db.query('SELECT * FROM users WHERE email = $1', [email]);
+    console.log('Database query completed, found rows:', result.rows.length);
     
     if (result.rows.length === 0) {
       return NextResponse.json(
@@ -33,6 +57,7 @@ export async function POST(request) {
     const user = result.rows[0];
     
     // Verify password
+    console.log('Verifying password...');
     const isValidPassword = await bcrypt.compare(password, user.password);
     if (!isValidPassword) {
       return NextResponse.json(
@@ -42,6 +67,7 @@ export async function POST(request) {
     }
     
     // Generate token
+    console.log('Generating token...');
     const token = generateToken(user.id, user.role);
     
     // Create response with cookie
@@ -57,12 +83,14 @@ export async function POST(request) {
     });
     
     response.headers.set('Set-Cookie', createAuthCookie(token));
+    console.log('Login successful for:', email);
     
     return response;
   } catch (error) {
     console.error('Login error:', error);
+    console.error('Error details:', error.message, error.stack);
     return NextResponse.json(
-      { error: 'Internal server error' },
+      { error: 'Internal server error', details: error.message },
       { status: 500 }
     );
   }

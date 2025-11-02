@@ -1,8 +1,11 @@
 // GET /api/allResumes - Get all resumes (admin only)
 import { NextResponse } from 'next/server';
 import { authenticate, isAdmin } from '../../../lib/auth';
+import db from '../../../lib/db';
 
-const db = require('../../../lib/db');
+
+export const dynamic = 'force-dynamic';
+export const runtime = 'nodejs';
 
 export async function GET(request) {
   const userData = authenticate(request);

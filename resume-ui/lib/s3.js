@@ -3,9 +3,9 @@ const AWS = require('aws-sdk');
 
 // Configure AWS
 AWS.config.update({
-  accessKeyId: process.env.AWS_ACCESS_KEY_ID,
-  secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
-  region: process.env.AWS_REGION || 'eu-north-1'
+  accessKeyId: process.env.AWS_ACCESS_KEY_ID?.trim(),
+  secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY?.trim(),
+  region: (process.env.AWS_REGION || 'eu-north-1').trim()
 });
 
 const s3 = new AWS.S3();
@@ -15,7 +15,7 @@ const s3 = new AWS.S3();
  */
 export function getPresignedUploadUrl(key, contentType) {
   const params = {
-    Bucket: process.env.AWS_S3_BUCKET_NAME || 'nium-test',
+    Bucket: (process.env.AWS_S3_BUCKET_NAME || 'nium-test').trim(),
     Key: key,
     ContentType: contentType,
     Expires: 300, // 5 minutes
@@ -29,7 +29,7 @@ export function getPresignedUploadUrl(key, contentType) {
  */
 export function getPresignedDownloadUrl(key, filename) {
   const params = {
-    Bucket: process.env.AWS_S3_BUCKET_NAME || 'nium-test',
+    Bucket: (process.env.AWS_S3_BUCKET_NAME || 'nium-test').trim(),
     Key: key,
     Expires: 300, // 5 minutes
     ResponseContentDisposition: `attachment; filename="${filename}"`,
@@ -43,7 +43,7 @@ export function getPresignedDownloadUrl(key, filename) {
  */
 export async function deleteFromS3(key) {
   const params = {
-    Bucket: process.env.AWS_S3_BUCKET_NAME || 'nium-test',
+    Bucket: (process.env.AWS_S3_BUCKET_NAME || 'nium-test').trim(),
     Key: key,
   };
 

@@ -206,6 +206,10 @@ function parseResumeText(text) {
   return { name, title, company, education };
 }
 
+
+export const dynamic = 'force-dynamic';
+export const runtime = 'nodejs';
+
 export async function POST(request) {
   const userData = authenticate(request);
   

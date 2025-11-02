@@ -1,6 +1,7 @@
 // Serverless-friendly Postgres connection
 // Uses connection pooling with pg.Pool but singleton pattern to reuse across invocations
-const { Pool } = require('pg');
+import pg from 'pg';
+const { Pool } = pg;
 
 let pool;
 
@@ -28,7 +29,7 @@ function getPool() {
   return pool;
 }
 
-module.exports = {
+const db = {
   query: async (text, params) => {
     try {
       const client = getPool();
@@ -42,3 +43,5 @@ module.exports = {
     }
   },
 };
+
+export default db;

@@ -1,11 +1,10 @@
 // POST /api/auth/signup - User registration
 import { NextResponse } from 'next/server';
-import bcrypt from 'bcrypt';
-import { generateToken, createAuthCookie } from '../../../../lib/auth';
-
-const db = require('../../../../lib/db');
 
 const SALT_ROUNDS = 10;
+
+export const dynamic = 'force-dynamic';
+export const runtime = 'nodejs';
 
 export async function POST(request) {
   try {
@@ -18,6 +17,11 @@ export async function POST(request) {
         { status: 400 }
       );
     }
+    
+    // Dynamic imports to avoid module loading issues
+    const bcrypt = (await import('bcryptjs')).default;
+    const { generateToken, createAuthCookie } = await import('../../../../lib/auth');
+    const { default: db } = await import('../../../../lib/db');
     
     // Check if user already exists
     const existingUser = await db.query('SELECT id FROM users WHERE email = $1', [email]);

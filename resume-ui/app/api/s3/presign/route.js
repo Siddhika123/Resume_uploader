@@ -3,6 +3,10 @@ import { NextResponse } from 'next/server';
 import { authenticate } from '../../../../lib/auth';
 import { generateS3Key, getPresignedUploadUrl } from '../../../../lib/s3';
 
+
+export const dynamic = 'force-dynamic';
+export const runtime = 'nodejs';
+
 export async function POST(request) {
   const userData = authenticate(request);
   
