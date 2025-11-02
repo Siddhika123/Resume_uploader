@@ -2,9 +2,6 @@ import { AuthProvider } from '../src/contexts/AuthContext';
 import { ThemeProvider } from '../src/contexts/ThemeContext';
 import ClientLayout from './ClientLayout';
 import Script from 'next/script';
-import '../src/index.css';
-import '../src/App.css';
-import '../src/temp-styles.css';
 
 export const metadata = {
   title: 'Resume Manager',
