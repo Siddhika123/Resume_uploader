@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Button Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px 0;
+            text-decoration: none;
+        }
+        .btn-secondary {
+            background-color: #6b7280;
+        }
+        .test-container {
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Button Test Page</h1>
+    <p>This page tests different button types and links.</p>
+    
+    <div class="test-container">
+        <h2>Regular Button</h2>
+        <button id="regular-button" class="btn">Click Me</button>
+        <div id="regular-result"></div>
+    </div>
+    
+    <div class="test-container">
+        <h2>Link as Button</h2>
+        <a href="javascript:void(0)" id="link-button" class="btn">Click Me</a>
+        <div id="link-result"></div>
+    </div>
+
+    <div class="test-container">
+        <h2>Navigation Links</h2>
+        <a href="/login" class="btn">Login</a>
+        <a href="/signup" class="btn btn-secondary">Sign Up</a>
+    </div>
+
+    <script>
+        // Regular button test
+        document.getElementById('regular-button').addEventListener('click', function() {
+            document.getElementById('regular-result').textContent = 'Button clicked at: ' + new Date().toLocaleTimeString();
+        });
+
+        // Link button test
+        document.getElementById('link-button').addEventListener('click', function() {
+            document.getElementById('link-result').textContent = 'Link clicked at: ' + new Date().toLocaleTimeString();
+        });
+    </script>
+</body>
+</html>
